@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn sử dụng Base · Bách Khoa</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#16202f;--mut:#5b687c;--line:#e2e7ef;--blue:#1768d6;--blue-s:#e8f1fd;--amber:#a15c05;--amber-s:#fdf3e1;--green:#17754a;--green-s:#e4f5ec;--red:#a61e26;--red-s:#fde6e7;--sh:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.05)}
+:root[data-theme="dark"]{--bg:#0e141d;--card:#16202e;--ink:#e8edf5;--mut:#9aa8bd;--line:#2a374a;--blue:#6aa8ff;--blue-s:#172b47;--amber:#fbbf55;--amber-s:#36270c;--green:#5fd39c;--green-s:#10301f;--red:#fca5a5;--red-s:#3a1519;--sh:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font:15px/1.6 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--blue);font-size:18px}
+.sub{font-size:13px;color:var(--mut);margin-right:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.theme{border:1px solid var(--line);border-radius:8px;padding:2px 10px}
+.tabs,.toc{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+.tabs button{padding:8px 14px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--blue);border-color:var(--blue)}
+.toc{padding-top:6px;padding-bottom:6px}
+.toc a{font-size:13px;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.toc a:hover{background:var(--blue-s);color:var(--blue)}
+main{max-width:1080px;margin:0 auto;padding:20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 28px;margin-bottom:18px}
+.hero{background:linear-gradient(135deg,var(--blue-s),var(--card) 70%)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:32px;line-height:1.25;font-weight:800;margin:8px 0}
+h2{font-size:23px;font-weight:800;display:flex;gap:12px;align-items:center;margin-bottom:10px;line-height:1.35}
+h2 i{font-style:normal;background:var(--blue);color:var(--card);border-radius:10px;min-width:36px;height:36px;display:grid;place-items:center;font-size:17px}
+h3{font-size:17px;margin:22px 0 10px}
+p{margin:6px 0}
+.mut{color:var(--mut)}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:16px}
+.app{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);position:relative;font-size:14px}
+.app b{display:block;font-size:15px}
+.app small{display:block;color:var(--blue);font-weight:700;text-transform:uppercase;font-size:11px;margin-bottom:4px}
+.app:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:40%;color:var(--blue);font-weight:800}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--blue-s);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.flow span.won{background:var(--green-s);color:var(--green)}
+.flow em{font-style:normal;color:var(--mut)}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--blue-s)}
+.step{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin:14px 0;align-items:start}
+figure{border:2px dashed var(--line);border-radius:14px;min-height:210px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mut);font-size:13px;background:var(--bg)}
+figure b{display:block;color:var(--ink);font-size:14px}
+figure.shot{display:block;border-style:solid;border-width:1px;padding:0;min-height:0;min-width:0;overflow:hidden;background:var(--card)}
+figure.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{padding:6px 12px;border-top:1px solid var(--line)}
+dialog.zoom{margin:auto;padding:0;border:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog.zoom::backdrop{background:rgba(0,0,0,.8)}
+dialog.zoom img{display:block;max-width:96vw;max-height:96vh;cursor:zoom-out}
+ol{list-style:none;counter-reset:n}
+ol li{counter-increment:n;position:relative;padding-left:34px;margin-bottom:10px}
+ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--blue-s);color:var(--blue);font-weight:700;font-size:12px;display:grid;place-items:center}
+ul{padding-left:20px}
+.note{border-radius:12px;padding:12px 16px;margin:12px 0;font-size:14px;background:var(--amber-s);border-left:4px solid var(--amber)}
+.note.auto{background:var(--green-s);border-color:var(--green)}
+.note.stop{background:var(--red-s);border-color:var(--red)}
+.case{display:inline-block;background:var(--blue);color:var(--card);border-radius:6px;padding:1px 10px;font-size:12px;font-weight:700;margin-right:6px}
+[hidden]{display:none!important}
+@media(max-width:800px){section{padding:18px}.apps{grid-template-columns:1fr;gap:10px}.app::after{display:none}.step{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <span class="brand">Base.vn</span>
+    <span class="sub">Hướng dẫn sử dụng · Công ty CP Dầu khí Bách Khoa</span>
+    <button class="theme" id="theme" aria-label="Đổi giao diện sáng/tối">◐</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="hang-ngay">EPC · Thao tác hằng ngày</button>
+    <button role="tab" data-tab="noi-dung-2">Nội dung 2</button>
+  </div>
+  <nav class="toc" id="toc">
+    <a href="#tong-quan">Tổng quan</a><a href="#b1">1 · Nhập khách mới</a><a href="#b2">2 · Khảo sát & thiết kế</a><a href="#b3">3 · Báo giá</a><a href="#b4">4 · Lắp đặt & thanh toán</a><a href="#b5">5 · Bảo trì</a><a href="#loi">Hỏi nhanh</a>
+  </nav>
+</header>
+
+<main id="hang-ngay">
+<section class="hero" id="tong-quan">
+  <div class="eyebrow">Giới thiệu tổng quan</div>
+  <h1>Từ khi có khách hàng mới đến khi bảo trì</h1>
+  <p class="mut">Công việc đi lần lượt qua 4 nơi trên Base.</p>
+  <div class="apps">
+    <div class="app"><small>Khi có danh sách gọi</small><b>Base Leads</b>Nhập danh sách số điện thoại để tổng đài (Call Center) gọi trước.</div>
+    <div class="app"><small>Mỗi ngày</small><b>Base Sales</b>Tạo thương vụ và theo dõi quá trình làm việc với khách hàng.</div>
+    <div class="app"><small>Khi chốt giá</small><b>Base Commerce</b>Tạo, duyệt báo giá và ghi nhận thanh toán.</div>
+    <div class="app"><small>Sau lắp đặt</small><b>Base Sales · Bảo trì</b>Theo dõi lịch bảo trì, bảo dưỡng.</div>
+  </div>
+
+  <h3>Các bước của một thương vụ</h3>
+  <div class="flow"><span>Khảo sát nhu cầu</span><em>→</em><span>Thiết kế bản vẽ</span><em>→</em><span>Lên báo giá & gửi KH</span><em>→</em><span>Triển khai lắp đặt</span><em>→</em><span>Hoàn tất thanh toán</span><em>→</em><span class="won">Thắng</span></div>
+  <p class="mut">Phải đi đúng thứ tự, hệ thống không cho nhảy bước.</p>
+
+  <h3>Cách gọi ngoài thực tế và trên Base</h3>
+  <div class="table"><table>
+    <tr><th>Mình hay gọi</th><th>Trên Base</th><th>Hiểu đơn giản</th></tr>
+    <tr><td>Một khách đang theo</td><td>Thương vụ (Deal)</td><td>Một "hồ sơ" cho một công trình</td></tr>
+    <tr><td>Bảng theo dõi công việc</td><td>Quy trình (Pipeline)</td><td>Mỗi cột là một bước, thương vụ là một thẻ</td></tr>
+    <tr><td>Đơn vị mua hàng</td><td>Công ty (Account)</td><td>Một công ty có thể có nhiều người liên hệ</td></tr>
+    <tr><td>Người mình trao đổi</td><td>Người liên hệ (Contact)</td><td>Tên này được in lên báo giá</td></tr>
+    <tr><td>Số điện thoại chờ gọi</td><td>Lead</td><td>Khách chưa được khai thác</td></tr>
+    <tr><td>Chốt thành công</td><td>Thắng</td><td>Ghi nhận doanh thu</td></tr>
+    <tr><td>Khách không làm nữa</td><td>Thua</td><td>Đóng thương vụ</td></tr>
+  </table></div>
+</section>
+
+<section id="b1">
+  <h2><i>1</i>Nhập khách hàng mới</h2>
+  <p>Chọn một trong hai trường hợp.</p>
+
+  <h3><span class="case">Trường hợp 1 · Hay dùng</span> Sales nhận được từng khách mới</h3>
+  <p>Ví dụ: bạn được thêm vào nhóm Zalo với khách. Lúc đó hãy tạo ngay một thương vụ trên quy trình <b>"EPC - Theo dõi đơn hàng"</b>.</p>
+
+  <div class="step">
+    <figure class="shot"><img src="anh/01.jpg" alt="Màn hình vào chat.base.vn" tabindex="0"><figcaption>Ảnh 1 · Màn hình chat.base.vn</figcaption></figure>
+    <ol><li>Mở trang web <b>chat.base.vn</b>.</li><li>Bấm <b>Sign in to continue</b> (đăng nhập để tiếp tục).</li><li>Nhập <b>Email</b> được cấp, bấm <b>Continue</b> rồi làm theo hướng dẫn trên màn hình.</li></ol>
+  </div>
+  <div class="step">
+    <figure class="shot"><img src="anh/02.jpg" alt="Quy trình EPC - Theo dõi đơn hàng trên Sales" tabindex="0"><figcaption>Ảnh 2 · Các cột bước của quy trình EPC - Theo dõi đơn hàng</figcaption></figure>
+    <ol><li>Mở ứng dụng <b>Base Sales</b>.</li><li>Chọn quy trình <b>EPC - Theo dõi đơn hàng</b>.</li><li>Bạn sẽ thấy các cột tương ứng với từng bước.</li></ol>
+  </div>
+  <div class="step">
+    <figure class="shot"><img src="anh/03.jpg" alt="Form tạo thương vụ mới" tabindex="0"><figcaption>Ảnh 3 · Bấm Thêm thương vụ, điền form rồi Tạo thương vụ</figcaption></figure>
+    <ol><li>Bấm <b>Thêm thương vụ</b>.</li><li>Đặt tên thương vụ.</li><li>Chọn hoặc tạo <b>Công ty chính</b> và <b>Liên hệ chính</b>.</li><li>Điền các thông tin bắt buộc rồi bấm <b>Tạo thương vụ</b>.</li></ol>
+  </div>
+
+  <h3>Điền Công ty và Người liên hệ thế nào?</h3>
+  <div class="table"><table>
+    <tr><th>Loại khách hàng</th><th>Công ty</th><th>Người liên hệ</th></tr>
+    <tr><td>Khu công nghiệp / doanh nghiệp</td><td>Khu công nghiệp Nam Á</td><td>Nguyễn Thị A (Trưởng phòng Kinh doanh)</td></tr>
+    <tr><td>Cá nhân / hộ gia đình</td><td>Tên khách hàng</td><td>Tên khách hàng (giống ô Công ty)</td></tr>
+  </table></div>
+  <div class="note"><b>Tên người liên hệ sẽ in lên báo giá.</b> Viết đúng, đủ họ tên. Không thêm "Anh/Chị" vì mẫu báo giá đã có sẵn.</div>
+  <div class="note stop"><b>Bắt buộc có cả Công ty và Người liên hệ.</b> Thiếu một trong hai thì không tạo được báo giá, và khi chuyển bước, thương vụ sẽ bị trả về bước đầu.</div>
+
+  <h3>Thông tin cần điền ở bước "Khảo sát nhu cầu"</h3>
+  <ul>
+    <li><b>Nguồn khách hàng</b> (Sales tìm hoặc Công ty)</li>
+    <li><b>Loại công trình</b> (Khu công nghiệp hoặc Dân dụng)</li>
+    <li><b>Địa chỉ khách hàng</b></li>
+    <li><b>Diện tích mái (m2)</b></li>
+    <li><b>Thông tin về khách hàng</b> theo gợi ý trong ô: loại điện, tiền điện trung bình, thời điểm dùng điện, loại mái…</li>
+    <li><b>Thông tin cộng tác viên</b> (nếu có)</li>
+  </ul>
+  <p>Điền đủ thông tin bắt buộc thì mới chuyển được bước.</p>
+
+  <h3><span class="case">Trường hợp 2</span> Có danh sách khách cần tổng đài gọi trước</h3>
+  <div class="step">
+    <figure class="shot"><img src="anh/04.jpg" alt="Menu New lead trên Base Lead" tabindex="0"><figcaption>Ảnh 4 · New lead → Import leads</figcaption></figure>
+    <ol><li>Mở ứng dụng <b>Base Leads</b>.</li><li>Bấm <b>New lead</b> → <b>Import leads</b> và tải danh sách lên.</li><li>Khách có đủ số điện thoại được tự động đẩy sang Call Center và tạo thương vụ trên quy trình <b>EPC - Theo dõi đơn hàng</b>.</li><li>Call Center gọi và điền đủ thông tin khảo sát theo yêu cầu.</li></ol>
+  </div>
+  <div class="note auto"><b>Hệ thống tự giao người phụ trách</b> khi thương vụ sang bước "Thiết kế bản vẽ" và nguồn khách không phải "Sales tìm":<br>Dân dụng → Phó phòng Kinh doanh · Khu công nghiệp → Trưởng phòng Kinh doanh.</div>
+</section>
+
+<section id="b2">
+  <h2><i>2</i>Khảo sát và thiết kế bản vẽ</h2>
+  <div class="step">
+    <figure class="shot"><img src="anh/05.jpg" alt="Thanh các bước trên thương vụ" tabindex="0"><figcaption>Ảnh 5 · Thanh các bước trên thương vụ (tên khách đã làm mờ)</figcaption></figure>
+    <ol><li><b>Sales:</b> điền đủ thông tin khảo sát, chuyển thương vụ sang <b>Thiết kế bản vẽ</b>.</li><li>Trao đổi, khảo sát cùng khách hàng và kỹ thuật ngay trên thương vụ.</li></ol>
+  </div>
+  <div class="note auto"><b>Hệ thống tự làm:</b> thêm nhân sự kỹ thuật vào thương vụ và giao việc "Khảo sát & Lên thiết kế bản vẽ", hạn 1 ngày.</div>
+  <div class="step">
+    <figure class="shot"><img src="anh/06.jpg" alt="Ô Bản vẽ kỹ thuật trên thương vụ" tabindex="0"><figcaption>Ảnh 6 · Ô Bản vẽ kỹ thuật trong nhóm Thiết kế bản vẽ</figcaption></figure>
+    <ol><li><b>Kỹ thuật:</b> mở thương vụ được giao.</li><li>Tải file vào ô <b>Bản vẽ kỹ thuật</b> (bắt buộc). Tài liệu khảo sát khác để ở <b>Tệp đính kèm</b>.</li><li><b>Sales:</b> chuyển thương vụ sang <b>Lên báo giá & gửi KH</b>.</li></ol>
+  </div>
+</section>
+
+<section id="b3">
+  <h2><i>3</i>Soạn và phê duyệt báo giá</h2>
+  <p>Ở bước <b>Lên báo giá & gửi KH</b>, điền thêm <b>Thời gian thi công</b> trên thương vụ.</p>
+  <div class="step">
+    <figure class="shot"><img src="anh/07.jpg" alt="Mục Thương mại trên thương vụ với nút Thêm báo giá" tabindex="0"><figcaption>Ảnh 7 · Mục Thương mại → Thêm báo giá</figcaption></figure>
+    <ol><li>Mở thương vụ, chọn <b>Thêm báo giá</b>. Tạo từ đây thì thông tin khách hàng tự điền.</li><li>Điền thông số kỹ thuật nơi lắp đặt.</li><li>Chọn sản phẩm khách hàng lựa chọn.</li><li>Giá bán thực tế cao hơn giá niêm yết: bấm vào đơn giá, chọn <b>Đổi giá</b> → <b>Giá sửa</b>.</li></ol>
+  </div>
+  <div class="step">
+    <figure class="shot"><img src="anh/08.jpg" alt="Báo giá nháp với nút Gửi phê duyệt và Phát hành" tabindex="0"><figcaption>Ảnh 8 · Gửi phê duyệt; nút Phát hành còn mờ khi chưa duyệt</figcaption></figure>
+    <ol><li>Gửi phê duyệt: <b>Trưởng bộ phận</b> duyệt trước, rồi đến <b>Chủ tịch</b>.</li><li>Gửi báo giá cho khách hàng.</li><li>Bấm <b>Phát hành</b> để xác nhận đã gửi khách.</li></ol>
+  </div>
+
+  <h3>Khách hàng trả lời thế nào thì bấm gì?</h3>
+  <div class="table"><table>
+    <tr><th>Tình huống</th><th>Thao tác</th></tr>
+    <tr><td>Khách đồng ý</td><td>Mở báo giá, chọn <b>Đánh dấu đã chấp nhận</b>. Giá trị thương vụ tự cập nhật theo báo giá.</td></tr>
+    <tr><td>Khách muốn sửa</td><td><b>Huỷ báo giá</b> cũ, tạo báo giá mới và trình duyệt lại.</td></tr>
+    <tr><td>Khách không làm nữa</td><td>Trên thương vụ chọn <b>Thua</b>.</td></tr>
+  </table></div>
+  <div class="note"><b>Báo giá đã duyệt thì không sửa trực tiếp.</b> Muốn thay đổi phải hủy và làm báo giá mới.</div>
+  <div class="step">
+    <figure class="shot"><img src="anh/09.jpg" alt="Menu thao tác trên báo giá đã phát hành" tabindex="0"><figcaption>Ảnh 9 · Menu ⋯ của báo giá: Đánh dấu đã chấp nhận, Huỷ báo giá</figcaption></figure>
+    <ol><li>Mở đúng báo giá của khách.</li><li>Đồng ý: chọn <b>Đánh dấu đã chấp nhận</b>.</li><li>Cần sửa: chọn <b>Huỷ báo giá</b>, rồi quay lại thương vụ để <b>Thêm báo giá</b> mới.</li></ol>
+  </div>
+</section>
+
+<section id="b4">
+  <h2><i>4</i>Triển khai lắp đặt và thanh toán</h2>
+  <ol><li>Khách đã chấp nhận báo giá: chuyển thương vụ sang <b>Triển khai lắp đặt</b>.</li><li>Thực hiện ký hợp đồng và thi công.</li></ol>
+  <div class="note auto"><b>Hệ thống tự làm:</b> giao việc "Ký hợp đồng" cho Kế toán trưởng, hạn 1 ngày.</div>
+  <div class="step">
+    <figure class="shot"><img src="anh/11.jpg" alt="Hộp thoại ghi nhận một khoản thanh toán" tabindex="0"><figcaption>Ảnh 10 · Mục Lập hoá đơn → Ghi nhận thanh toán</figcaption></figure>
+    <ol><li>Mỗi khi khách thanh toán, mở màn hình báo giá.</li><li>Chọn <b>Ghi nhận thanh toán</b>.</li><li>Điền đúng số tiền khách đã trả rồi bấm <b>Ghi nhận thanh toán</b>.</li></ol>
+  </div>
+  <div class="step">
+    <figure class="shot"><img src="anh/12.jpg" alt="Ô Ngày hoàn tất thi công và nút Thắng" tabindex="0"><figcaption>Ảnh 11 · Vị trí ô Ngày hoàn tất thi công và nút Thắng (ảnh minh hoạ trên thương vụ chưa đến bước cuối)</figcaption></figure>
+    <ol><li>Lắp xong: điền <b>Ngày hoàn tất thi công</b>.</li><li>Chuyển thương vụ sang <b>Hoàn tất thanh toán</b>.</li><li>Khách trả đủ: bấm <b>Thắng</b>.</li></ol>
+  </div>
+  <div class="note auto"><b>Sau khi bấm Thắng:</b> hệ thống tạo 6 thẻ bảo trì, đến hạn sau 6, 12, 18, 24, 30 và 36 tháng kể từ ngày hoàn tất thi công.</div>
+  <div class="note stop"><b>Kiểm tra kỹ trước khi bấm Thắng.</b> Phải đang ở bước "Hoàn tất thanh toán" và đã có ngày hoàn tất, nếu không sẽ không có thẻ bảo trì (người phụ trách nhận thông báo). Sửa ngày sau khi Thắng thì lịch bảo trì không tự đổi.</div>
+</section>
+
+<section id="b5">
+  <h2><i>5</i>Theo dõi lịch bảo trì</h2>
+  <p>Mở quy trình <b>EPC - Lắp đặt & Theo dõi bảo trì</b>. Mỗi thẻ là một lần bảo trì, ví dụ <i>"Bảo trì lần 1/6 - 06/2027 - Tên khách hàng"</i>.</p>
+  <div class="flow"><span>Chờ bảo trì</span><em>→</em><span>Đã hẹn khách</span><em>→</em><span class="won">Đã bảo trì</span></div>
+  <div class="step">
+    <figure class="shot"><img src="anh/13.jpg" alt="Chế độ xem Đến hạn bảo trì tháng này" tabindex="0"><figcaption>Ảnh 12 · Chế độ xem Đến hạn bảo trì tháng này</figcaption></figure>
+    <ol><li>Chọn chế độ xem <b>Đến hạn bảo trì tháng này</b>.</li><li>Gọi khách, hẹn lịch rồi kéo thẻ sang <b>Đã hẹn khách</b>.</li><li>Bảo trì xong, kéo thẻ sang <b>Đã bảo trì</b>.</li></ol>
+  </div>
+  <p>Muốn tìm tháng khác: gõ tháng/năm (ví dụ <b>06/2027</b>) vào ô <b>Lọc nhanh thương vụ</b>, hoặc xem ô <b>Ngày đến hạn bảo trì</b> trên thẻ.</p>
+</section>
+
+<section id="loi">
+  <div class="eyebrow">Hỏi nhanh</div>
+  <h2>Gặp trường hợp này thì làm gì?</h2>
+  <div class="table"><table>
+    <tr><th>Hiện tượng</th><th>Cách xử lý</th></tr>
+    <tr><td>Thương vụ tự quay về bước đầu</td><td>Bổ sung đủ Công ty và Người liên hệ, rồi chuyển bước lại.</td></tr>
+    <tr><td>Không chuyển được bước</td><td>Kiểm tra ô bắt buộc còn trống. Không được nhảy qua bước.</td></tr>
+    <tr><td>Không thấy ô Bản vẽ kỹ thuật</td><td>Ô này chỉ hiện với người được phân quyền trên thương vụ. Báo quản trị viên.</td></tr>
+    <tr><td>Thắng rồi mà không có thẻ bảo trì</td><td>Kiểm tra bước và ngày hoàn tất thi công, báo quản trị viên hỗ trợ.</td></tr>
+  </table></div>
+</section>
+</main>
+
+<main id="noi-dung-2" hidden>
+  <section class="hero"><div class="eyebrow">Nội dung 2</div><h1>Đang cập nhật</h1><p class="mut">Phần này sẽ được bổ sung.</p></section>
+</main>
+
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function show(id){
+  if(!tabs.some(t=>t.dataset.tab===id)) return false;
+  tabs.forEach(t=>{const on=t.dataset.tab===id;t.setAttribute('aria-selected',on);document.getElementById(t.dataset.tab).hidden=!on});
+  document.getElementById('toc').hidden=id!=='hang-ngay';
+  return true;
+}
+tabs.forEach(t=>t.onclick=()=>{show(t.dataset.tab);history.replaceState(null,'','#'+t.dataset.tab);scrollTo(0,0)});
+if(!show(location.hash.slice(1))) show('hang-ngay');
+const root=document.documentElement;
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark'};
+const zoom=document.getElementById('zoom'),big=zoom.querySelector('img');
+document.querySelectorAll('figure.shot img').forEach(i=>{
+  const open=()=>{big.src=i.src;big.alt=i.alt;zoom.showModal()};
+  i.onclick=open;i.onkeydown=e=>{if(e.key==='Enter')open()};
+});
+zoom.onclick=()=>zoom.close();
+</script>
+</body>
+</html>
